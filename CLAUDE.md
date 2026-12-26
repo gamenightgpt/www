@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-GameNightGPT marketing website - a static site built with Eleventy 3.x and Tailwind CSS 4.0.
+GameNightGPT was shut down on December 26, 2026. This repo now publishes a two-page shutdown notice (`src/index.njk` and `src/404.njk`) at gamenightgpt.com. It is a static site built with Eleventy 3.x and Tailwind CSS 4.0.
+
+The full marketing site (homepage partials, about, pricing, publishers, blog, privacy, terms, newsletter signup) was removed in the shutdown change. To restore it, check out commit `a4fd078`, the last version before the notice.
 
 ## Common Commands
 
@@ -33,16 +35,16 @@ make install           # npm ci
 
 **Static Site Generator**: Eleventy with Nunjucks templating
 
-**Key directories**:
-- `src/_includes/layouts/` - Base layouts (base.njk, post.njk)
-- `src/_includes/partials/` - Reusable components (navbar, hero, footer, etc.)
-- `src/blog/posts/` - Blog content in Markdown
+**Key files**:
+- `src/index.njk` - The shutdown notice
+- `src/404.njk` - Shown for every old URL; links back to the notice
+- `src/_includes/layouts/base.njk` - The only layout
 - `src/_data/site.json` - Global site metadata
 - `src/css/main.css` - Tailwind + design system CSS
 
-**Component pattern**: Homepage (`src/index.njk`) is composed entirely of Nunjucks partials. Modify individual partials to update sections.
-
 **CSS processing**: PostCSS processes `src/css/main.css` with Tailwind 4 and autoprefixer, outputs to `_site/css/style.css`.
+
+Headings default to a dark color (`--text-heading`), so a heading on a dark background needs an explicit light color class such as `text-accent-gold` or `text-on-dark`.
 
 ## Design System
 
@@ -52,7 +54,7 @@ Custom CSS variables defined in `src/css/main.css`:
 - `--accent-gold: #EAD4AA` - Primary accents
 - `--accent-orange: #C25E00` - Secondary emphasis
 
-Fonts: Outfit, DM Sans, Fraunces (loaded via Google Fonts in base layout)
+Fonts: Rubik and Work Sans (loaded via Google Fonts in base layout)
 
 Use design system variables instead of hardcoding colors.
 
@@ -60,13 +62,6 @@ Use design system variables instead of hardcoding colors.
 
 GitHub Actions deploys to GitHub Pages on push to `main` branch. The workflow runs `npm ci`, builds, and deploys `_site/`.
 
-## Blog Posts
-
-When creating blog posts, set the date to 11:59:00 PM UTC on the publish date. Buttondown (our newsletter service) skips posts older than 24 hours, and using midnight UTC can cause issues depending on when the post is deployed.
-
-Example: `date: 2026-01-22T23:59:00Z`
-
 ## External Integrations
 
-- **Newsletter**: Buttondown API (handled in `src/js/newsletter.js`)
-- **Analytics**: None. Plausible and Google Tag Manager were both removed; there is no analytics or tag script in the base layout.
+None. The newsletter (Buttondown), analytics and feedback forms were all removed.

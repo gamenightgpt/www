@@ -36,7 +36,6 @@ module.exports = function(eleventyConfig) {
 
   // Pass through copy for static assets
   eleventyConfig.addPassthroughCopy("src/css");
-  eleventyConfig.addPassthroughCopy("src/js");
   eleventyConfig.addPassthroughCopy("src/images/*.svg");
   eleventyConfig.addPassthroughCopy("src/images/og-default.png");
   eleventyConfig.addPassthroughCopy({ "src/favicon.ico": "favicon.ico" });
